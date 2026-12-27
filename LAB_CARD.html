@@ -1,0 +1,147 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EEG | LAB_CARD</title>
+<style>body{font:17px/1.7 "Leelawadee UI",Tahoma,sans-serif;max-width:1020px;color:#142c42;margin:auto;padding:4vw;overflow-wrap:anywhere}nav{padding:12px;background:#e6f6f3}h1,h2,h3{line-height:1.4;color:#103857;break-after:avoid}h2{margin-top:2em;border-top:2px solid #22827e;padding-top:.6em}a{color:#006b72}blockquote{border-left:5px solid #de9631;background:#fffaed;padding:10px 18px;margin:18px 0}pre,code{background:#edf3f6;white-space:pre-wrap;word-break:break-all;font-size:90%}pre{padding:1em}table{width:100%;border-collapse:collapse;font-size:94%}tr{break-inside:avoid}th{background:#133951;color:white}td,th{border:1px solid #bfd3df;padding:7px;text-align:left;vertical-align:top}tr:nth-child(even){background:#f2f8f9}li{margin:.3em 0} @media(max-width:700px){table{display:block;overflow-x:auto}td{min-width:6em}body{font-size:16px}}@media print{body{font-size:10pt;padding:0}nav{display:none}th{color:#123;background:white}h2{margin-top:1em}a{color:#123}td,th{padding:4px}pre,blockquote{break-inside:avoid}}</style><body><nav><a href="LAB_CARD.html">เช็กลิสต์แล็บ</a> · <a href="HANDOFF.html">ส่งต่องาน</a> · <a href="CODEX_PROMPT.html">ข้อความสำหรับ Codex</a></nav><h1>เช็กลิสต์แล็บ EEG บน PC เครื่องใหม่</h1>
+<p><strong>งานเช้า</strong> เก็บข้อมูลดิบตามแผนของแล็บ ตรวจไฟล์และสำรองก่อนกลับ เก็บ S02 แยกไว้จนเจ้าของโครงการอนุญาตให้เริ่มวิเคราะห์ ไม่ต้องเทรนใหม่หรือเปิดผลทำนายระหว่างเก็บ</p>
+<h2>1. ก่อนออกจากบ้าน</h2>
+<ul>
+<li>☐ เตรียม โฟลเดอร์ EEG_Lab_Only ไฟล์คลิปจริง 6 คลิปพร้อมตารางจับคู่รหัส ใบงาน และที่เก็บสำรองที่ได้รับอนุญาต คลิปวิดีโอและใบงานไม่ได้รวมใน ZIP</li>
+<li>☐ ยืนยันว่าคอมเป็น Windows x64 มี Python 3.12 แบบ 64 บิต พร้อม Tkinter, pip และ Python Launcher ถ้าไม่แน่ใจเตรียม <a href="https://www.python.org/downloads/release/python-31210/">ตัวติดตั้ง Python 3.12.10 สำหรับ Windows</a> จาก python.org ไว้ล่วงหน้า ตรวจสอบสิทธิ์ติดตั้งกับแล็บ</li>
+<li>☐ พก TGAM ตัวรับ สาย อุปกรณ์ติดตั้ง และไดรเวอร์ที่ผู้ผลิตกำหนดสำหรับตัวรับ ตัวบันทึกอ่านพอร์ต COM ของ Windows โดยตรง ถ้าอุปกรณ์ต่อกับ Raspberry Pi เพียงอย่างเดียว ต้องตรวจเส้นทางข้อมูลก่อน</li>
+<li>☐ ใช้เครื่องร่วมกันให้ใช้ โฟลเดอร์ EEG_Lab_Onlyอย่างเดียว ไม่มีไฟล์ EEG เดิมของ S01 ไม่จำเป็นต้องนำชุดวิเคราะห์ส่วนตัวขึ้นเครื่องแล็บ</li>
+</ul>
+<h2>2. ตั้งเครื่อง ประมาณ 5–10 นาทีเผื่อแก้พอร์ต</h2>
+<p>คัดลอกเฉพาะโฟลเดอร์ EEG_Lab_Only จากชุดที่แตกใหม่ไปยังตำแหน่งที่เขียนไฟล์ได้ เช่น Documents เปิด EEG_Lab_Only และรันคำสั่งทั้งหมดในคู่มือนี้จากในโฟลเดอร์นั้น ห้ามรันจากหน้าต่าง ZIP</p>
+<ol>
+<li>เปิด PowerShell ในโฟลเดอร์นี้ แล้วรันคำสั่งต่อไปนี้เพื่อตรวจ Python และไฟล์ที่โอนมา</li>
+</ol>
+<pre><code class="language-powershell">py -3.12 -c &quot;import sys,tkinter,struct; print(sys.version, struct.calcsize('P')*8, tkinter.TkVersion)&quot;
+py -3.12 verify_files.py
+</code></pre>
+<ol start="2">
+<li>ต้องเห็น Python 3.12, 64 และจำนวนไฟล์ตรงกันทั้งหมด ถ้าไม่มี py แต่ python ชี้ 3.12 ใช้ python แทนได้</li>
+<li>ดับเบิลคลิก <strong>Recorder → setup.bat</strong> รอข้อความ <code>Recorder ready</code> ทำครั้งเดียวต่อเครื่อง หลังย้ายโฟลเดอร์ให้ติดตั้งในสำเนาที่แตกใหม่ ไม่ย้าย .venv ข้ามเครื่อง</li>
+<li>เสียบตัวรับ เปิด Device Manager → Ports (COM &amp; LPT) จดหมายเลขจริง ปิด Serial Monitor หรือโปรแกรมอื่นที่จับพอร์ตไว้</li>
+<li>เปิด <strong>Recorder → launch_recorder.bat</strong> ในช่องรหัส พิมพ์รหัสผู้เข้าร่วมที่ได้รับอนุญาต เช่น <code>S02</code> หากเป็นคนที่สอง แล้วกด Enter ตรวจรหัสบนชื่อหน้าต่างและบรรทัด Output อีกครั้ง <strong>ก่อนเชื่อมต่อ</strong> โปรแกรมรับ S01–S99 ไม่ใส่ชื่อจริง เปลี่ยนรหัสโดยปิดและเปิดใหม่</li>
+</ol>
+<blockquote>
+<p>อย่าใช้ตัวบันทึกฉบับเก่าจาก Sensor_Lab-main.zip เพื่อเก็บคนที่สอง เพราะฉบับนั้นล็อก S01 สำเนาในชุดนี้ปรับรหัสและเส้นทางแยกคนแล้ว ใช้เฉพาะหลังทดสอบพอร์ตกับเครื่องจริง</p>
+</blockquote>
+<h2>3. ยินยอมและทดสอบ Pilot</h2>
+<ul>
+<li>☐ ขอความยินยอมก่อนเริ่ม Pilot ติดขั้วตามคู่มือและขั้นตอนแล็บ ใช้ตำแหน่งและการอ้างอิงตามรอบ S01</li>
+<li>☐ กด <strong>Refresh → เลือก COM → Connect</strong> ตรวจว่ากราฟขยับ ค่า Samples เพิ่ม และตัวรับส่ง raw EEG พร้อม poor signal ที่ TGAM 57600, 8N1</li>
+<li>☐ รอให้ค่า <strong>Poor = 0</strong> สดต่อเนื่อง อัตราส่งใกล้ 512 Hz กด <strong>Pilot 15 s</strong> ฟังและปฏิบัติตามคำแนะนำแล็บหากผู้เข้าร่วมไม่สบาย</li>
+<li>☐ ตัวบันทึกตรวจสัดส่วนตัวอย่างที่มีสถานะสัมผัสใช้ได้ขั้นต่ำ 90% เป้าหมาย 95% ช่วงอัตราส่ง 486.4–537.6 Hz และตรวจข้อผิดพลาดอื่นร่วมกัน Pilot ต้องเป็น PASS หรือ WARNING จึงจะเริ่ม Trial ได้ ถ้า FAIL ตรวจสาเหตุแล้วทำ Pilot ใหม่</li>
+<li>☐ Pilot มี JSON ใน results และ PNG ใน plots ไม่มี CSV ของ Pilot การผ่าน Pilot ยังไม่รับประกันว่าโมเดลจะยอมรับทุก Window</li>
+</ul>
+<h2>4. บันทึกแต่ละคลิป</h2>
+<table>
+<thead>
+<tr>
+<th>รหัสไฟล์</th>
+<th>กลุ่มคลิป</th>
+<th>label ช่วง stimulus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01, T02, T03</td>
+<td>Positive</td>
+<td>1</td>
+</tr>
+<tr>
+<td>T04, T05, T06</td>
+<td>Negative</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>เลขคลิปต้องตรงกับเนื้อหาเดิม แม้สลับลำดับฉายก็ห้ามเปลี่ยนเลขตามรอบที่เปิด ใช้ลำดับตามใบงาน ถ้าอนุญาตให้สลับ ให้กำหนดลำดับก่อนและจดไว้</p>
+<ol>
+<li>เตรียมคลิปในโปรแกรมเล่นวิดีโอที่แยกต่างหาก หยุดที่เวลาเริ่ม <strong>Recorder ไม่เปิดคลิปให้เอง</strong> หลีกเลี่ยงโฆษณาและการโหลดค้าง</li>
+<li>เลือก Txx ให้ตรง ตั้ง Baseline 30 วินาทีและ Stimulus 60 วินาทีตามแผนเดิม กด <strong>Start recording</strong> แล้วยืนยันความพร้อม ให้ทำ Baseline เหมือนเดิมทุกครั้ง</li>
+<li>เมื่อขึ้น <strong>WAIT</strong> ให้เริ่มวิดีโอ แล้วกด <strong>เริ่มเล่นคลิปแล้ว</strong> ตรงเวลาที่เริ่มจริงทันที การกดปุ่มเป็นจุดกำหนดเวลา จดปัญหาถ้ากดช้า ค่าเวลาเป็นเวลารับบนเครื่อง</li>
+<li>รอให้ Stimulus จบเอง กด <strong>Valence / Save</strong> ถามคะแนนจริง 1–9 โดย 5 เป็นกลาง ไม่บอกผลทำนายก่อนถาม เก็บคะแนนตามที่ตอบแม้ไม่ตรงกับประเภทของคลิป ปุ่ม Stop ใช้ยุติกลางคันเท่านั้น</li>
+<li>ตรวจ CSV และ JSON ชื่อเดียวกัน ตรวจสถานะและเหตุผล รอให้กราฟ PNG เขียนเสร็จ ตรวจคลิปแรกก่อนยืนยันทำคลิปถัดไป พักตามใบงาน โดยค่าแนะนำเดิม 30–60 วินาที</li>
+<li>เก็บครบ 6 รหัส ใช้ <a href="SESSION_LOG.csv">SESSION_LOG.csv</a> จดลำดับจริง ชื่อไฟล์และเหตุขัดข้อง แยกไฟล์บันทึกต่อคน อย่าใส่ชื่อจริง</li>
+<li>ถ้าผู้เข้าร่วม S01 คนเดิมอยู่และแผนอนุญาต ให้ปิดโปรแกรมแล้วเปิดด้วย S01 เก็บรอบใหม่แยกจากข้อมูลเก่า ให้ความสำคัญกับ T06 และ T02/T03/T05 ตามเวลาที่มี ห้ามใช้คนอื่นแทน S01</li>
+</ol>
+<h3>ตีความ FAIL และ WARNING</h3>
+<ul>
+<li>โปรแกรมเดิมกำหนด label จากรหัสคลิป ส่วน Valence เป็นคำตอบของคน หากคลิปบวกได้ ≤5 หรือคลิปลบได้ ≥5 จะขึ้น label mismatch และอาจได้ FAIL แม้บันทึกครบ ให้เก็บทั้งสองค่าและอธิบายเหตุผล ไม่แก้คำตอบ ไม่อัดซ้ำเพื่อบังคับให้ตรง</li>
+<li>เครื่องหมาย ✓ นับเฉพาะ complete ที่ไม่ FAIL จึงต้องดูจำนวนคู่ไฟล์จริงร่วมด้วย กรณี WARNING ให้เปิด reasons และจดไว้</li>
+<li>ถ้าเกิดปัญหาเทคนิค เช่น สัญญาณหลุด ไฟล์ขาด หรือกด marker ผิด ให้บันทึกเหตุผล เก็บทุกครั้งตามเดิมและทำซ้ำเฉพาะเมื่อผู้เข้าร่วมพร้อมและแผนอนุญาต เลือกรอบด้วยเกณฑ์เทคนิคที่กำหนดก่อนดูผลโมเดล</li>
+</ul>
+<h2>5. ก่อนกลับจากแล็บ</h2>
+<p>ในตารางนี้แทน ID ด้วยรหัสจริง และแทน UUID ด้วยส่วนท้ายชื่อไฟล์</p>
+<table>
+<thead>
+<tr>
+<th>ตำแหน่งใต้ Recorder</th>
+<th>สิ่งที่ควรพบ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataset/raw/ID/</code></td>
+<td>Txx_..._UUID.csv และ .json อย่างน้อยรหัสละหนึ่งคู่ ตรวจ completion, status, checks และ sample_counts</td>
+</tr>
+<tr>
+<td><code>dataset/raw/ID/*.partial.csv</code></td>
+<td>การบันทึกไม่ครบ เก็บไว้และจดเหตุ ห้ามเปลี่ยนนามสกุลให้เป็นไฟล์สมบูรณ์</td>
+</tr>
+<tr>
+<td><code>plots/ID/</code></td>
+<td>PNG ชื่อสอดคล้องกับ Pilot และ Trial</td>
+</tr>
+<tr>
+<td><code>results/ID/</code></td>
+<td>JSON ของ Pilot</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>☐ ปิดการบันทึก กด Disconnect รอกราฟเสร็จ แล้วปิดโปรแกรมก่อนคัดลอก</li>
+<li>☐ ใน CSV ตรวจว่ามี baseline และ stimulus รหัสถูกต้อง ช่วง baseline และ wait ใช้ label -1 จำนวนโดยประมาณที่ 512 Hz คือ 15,360 และ 30,720 ตัวอย่างสำหรับ 30 และ 60 วินาทีตามลำดับ ไม่นับช่วงรอกดปุ่ม</li>
+<li>☐ สำรองทั้ง dataset, plots, results และบันทึกรอบทดลองไปยังพื้นที่เข้ารหัสที่ได้รับอนุญาต ตรวจจำนวน ขนาด และชื่อไฟล์บนปลายทางก่อนกลับ หลีกเลี่ยงการฝากไฟล์ไว้บน PC ส่วนกลาง ปฏิบัติตามนโยบายการเก็บและลบข้อมูลของแล็บ</li>
+<li>☐ เก็บ S02 แยกไว้โดยยังไม่ส่งให้โมเดล ไม่เปิดวิเคราะห์จนกว่าเจ้าของโครงการจะอนุญาตให้เริ่ม Phase 16</li>
+</ul>
+<h2>แก้ปัญหาเร่งด่วน</h2>
+<table>
+<thead>
+<tr>
+<th>อาการ</th>
+<th>วิธีตรวจ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ไม่พบ Python หรือ Tk</td>
+<td>เปิดตัวติดตั้งทางการ ตรวจ Python 3.12 x64 พร้อม Tcl/Tk, pip และ Launcher หรือขอผู้ดูแลเครื่อง</td>
+</tr>
+<tr>
+<td>ไม่พบ wheel ที่รองรับ</td>
+<td>เช็กว่าคัดลอกโฟลเดอร์ครบและเป็น Windows x64, CPython 3.12 หากเครื่องเป็น ARM หรือ Python คนละรุ่น ให้เตรียมเครื่องที่ตรงก่อนเริ่ม</td>
+</tr>
+<tr>
+<td>พอร์ตว่างหรือ Access denied</td>
+<td>ตรวจ Device Manager และไดรเวอร์ ปิดโปรแกรมที่เปิด COM เดียวกัน เสียบใหม่แล้ว Refresh</td>
+</tr>
+<tr>
+<td>Poor ค้างที่ Unknown, Stale หรือ 200</td>
+<td>ตรวจการสัมผัส จุดอ้างอิง สาย และว่าอุปกรณ์ส่งข้อมูลคุณภาพสัญญาณพร้อม raw EEG</td>
+</tr>
+<tr>
+<td>กด Start ไม่ได้</td>
+<td>ตรวจ Pilot, Poor = 0, ข้อมูลยังไหล และไม่มี Trial กำลังทำงาน</td>
+</tr>
+<tr>
+<td>กราฟขยับแต่ยัง WAIT</td>
+<td>กดปุ่มยืนยันตอนวิดีโอเริ่มจริง โปรแกรมไม่รู้เวลาจากหน้าต่างวิดีโอ</td>
+</tr>
+<tr>
+<td>เครื่องแล็บตั้งค่าไม่ได้</td>
+<td>ขอผู้ดูแลใช้เครื่องที่เตรียมไว้ อย่าเก็บคนที่สองผ่าน Recorder เก่าที่ล็อก S01</td>
+</tr>
+</tbody>
+</table>
+<p>ทดสอบโค้ดด้วยข้อมูลจำลองแล้ว ยังต้องตรวจ Windows, COM, ไดรเวอร์และเซนเซอร์จริงด้วย Pilot บนเครื่องปลายทาง</p></body></html>

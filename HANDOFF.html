@@ -1,0 +1,517 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EEG | HANDOFF</title>
+<style>body{font:17px/1.7 "Leelawadee UI",Tahoma,sans-serif;max-width:1020px;color:#142c42;margin:auto;padding:4vw;overflow-wrap:anywhere}nav{padding:12px;background:#e6f6f3}h1,h2,h3{line-height:1.4;color:#103857;break-after:avoid}h2{margin-top:2em;border-top:2px solid #22827e;padding-top:.6em}a{color:#006b72}blockquote{border-left:5px solid #de9631;background:#fffaed;padding:10px 18px;margin:18px 0}pre,code{background:#edf3f6;white-space:pre-wrap;word-break:break-all;font-size:90%}pre{padding:1em}table{width:100%;border-collapse:collapse;font-size:94%}tr{break-inside:avoid}th{background:#133951;color:white}td,th{border:1px solid #bfd3df;padding:7px;text-align:left;vertical-align:top}tr:nth-child(even){background:#f2f8f9}li{margin:.3em 0} @media(max-width:700px){table{display:block;overflow-x:auto}td{min-width:6em}body{font-size:16px}}@media print{body{font-size:10pt;padding:0}nav{display:none}th{color:#123;background:white}h2{margin-top:1em}a{color:#123}td,th{padding:4px}pre,blockquote{break-inside:avoid}}</style><body><nav><a href="LAB_CARD.html">เช็กลิสต์แล็บ</a> · <a href="HANDOFF.html">ส่งต่องาน</a> · <a href="CODEX_PROMPT.html">ข้อความสำหรับ Codex</a></nav><h1>ส่งต่องาน EEG Emotion | จบ Phase 15.6 · รอ Phase 16</h1>
+<p><strong>พรุ่งนี้ในแล็บ ให้เริ่มที่ <a href="LAB_CARD.html">LAB_CARD.md</a></strong> หากมีเวลาอ่านน้อย เปิดส่วน 1–5 ให้ครบ ใช้ Recorder สำหรับบันทึกจริง ส่วนโปรแกรม HTML และ pc.py มีไว้เล่นข้อมูลที่บันทึกแล้ว</p>
+<h2>1. เปิดอะไรบนเครื่องใหม่</h2>
+<table>
+<thead>
+<tr>
+<th>สิ่งที่จะทำ</th>
+<th>เปิดหรือรัน</th>
+<th>ผลที่ควรเห็น</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>เก็บข้อมูลบน PC แล็บ</td>
+<td>คัดลอกเฉพาะโฟลเดอร์ EEG_Lab_Only ไปยังเครื่องแล็บ เข้าโฟลเดอร์นั้นแล้วเปิด Recorder/setup.bat และ Recorder/launch_recorder.bat</td>
+<td>ถามรหัสก่อน แสดงรหัสในหน้าต่าง แล้วเลือกพอร์ตและทำ Pilot</td>
+</tr>
+<tr>
+<td>เปิดเดโมเร็วที่สุดบนเครื่องส่วนตัว</td>
+<td><a href="Phase14_15/PC.html">Phase14_15/PC.html</a> ใน Edge หรือ Chrome</td>
+<td>เลือก Real-time หรือ Timed Clip แล้วกดเริ่มเล่นหรือข้ามไปดูผล ใช้ Ridge รุ่น Phase 13</td>
+</tr>
+<tr>
+<td>ใช้รุ่นทดลองล่าสุด</td>
+<td><a href="Setup_Replay.bat">Setup_Replay.bat</a> แล้วรัน Phase15_6/pc.py</td>
+<td>ใช้ Ensemble รุ่นทดลองบน S01 ที่บันทึกไว้</td>
+</tr>
+<tr>
+<td>ตรวจผลจริงของการแยก Trial</td>
+<td><a href="Phase15_6/results/before_after.csv">ตารางก่อน–หลัง</a> และ <a href="Phase15_6/results/summary.csv">รายคลิป</a></td>
+<td>ดูคะแนนกันคลิปแยกจากผล Replay ของข้อมูลฝึก</td>
+</tr>
+<tr>
+<td>ให้ Codex เครื่องใหม่รับงาน</td>
+<td><a href="CODEX_PROMPT.html">CODEX_PROMPT.md</a></td>
+<td>เลือกข้อความ A, B หรือ C ตามงาน</td>
+</tr>
+<tr>
+<td>จดการบันทึก</td>
+<td><a href="SESSION_LOG.csv">SESSION_LOG.csv</a></td>
+<td>ทำสำเนาต่อผู้เข้าร่วม จดลำดับจริงและชื่อไฟล์</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ขอบเขตการส่งต่อ</strong> รุ่นเต็มมีข้อมูล EEG ส่วนบุคคลของ S01 และโค้ดช่วง Phase 12–15.6 ที่ใช้ทำงานต่อ เก็บไว้บนพื้นที่ส่วนตัวที่ได้รับอนุญาต ZIP ไม่ได้เข้ารหัส เครื่องแล็บใช้ร่วมกันให้ใช้ชุด Lab Only ซึ่งไม่มี EEG เดิม ไม่มีโมเดลและไม่มีไฟล์ S02 Recorder อยู่ใน EEG_Lab_Only เท่านั้น อย่าแตก ZIP ซ้อนกับงานเก่า</p>
+<p>ของที่ต้องเตรียมเอง ได้แก่ วิดีโอสิ่งเร้าตัวจริง 6 คลิป ใบงาน อุปกรณ์และไดรเวอร์ ตัวติดตั้ง Python หากเครื่องยังไม่มี และพื้นที่สำรองที่อนุญาต ไม่ได้รวมไฟล์ระหว่างทางทุกเวอร์ชันใน Phase 1–11 หรือตัวติดตั้ง VS Code</p>
+<h2>2. สถานะที่ต้องรักษา</h2>
+<ul>
+<li>เป้าหมายคือจำแนกอารมณ์บวกหรือลบจาก EEG ช่องเดียว ทั้งระหว่างรับข้อมูลและเมื่อครบเวลาคลิป หากสัญญาณใช้ไม่ได้ให้แสดง Unavailable หรือ Undecided ห้ามเดาจากรหัสคลิป</li>
+<li>ผู้ใช้ต้องการเพียงผลอารมณ์ ไม่มีข้อกำหนดให้นับกระพริบตาหรือเกร็งกล้ามเนื้อ และไม่ต้องเพิ่ม Dashboard</li>
+<li>เกณฑ์พัฒนาเดิมคือ Accuracy อย่างน้อย 80% ของช่วงที่ผ่าน อัตราผ่านรวมอย่างน้อย 50% และเวลาได้คำตอบแรกสูงสุดไม่เกิน 10 วินาทีหลังเริ่มสิ่งเร้า แยกจากเวลา Baseline และเวลาประมวลผลแต่ละ Window</li>
+<li>Phase 13 Ridge เป็นรุ่นอ้างอิงที่ยังล็อกไว้ Phase 15.6 Ensemble เป็นรุ่นสำรวจ ห้ามนำผลสูงสุดมาสลับเป็นรุ่นหลักอัตโนมัติ</li>
+<li><strong>ยังไม่มีคำอนุญาตใช้ S02</strong> การเก็บข้อมูลในแล็บด้วยมือกับการอนุญาตให้ผู้ช่วยเข้าถึงเพื่อวิเคราะห์เป็นคนละขั้นตอน ต้องแจ้งและขอคำยืนยันก่อน Phase 16 ไม่ส่งข้อมูลออกภายนอก</li>
+<li>ไม่แก้ต้นฉบับ S01 ไม่ย้ายข้อมูลคนละคนมาปะปน ไม่ใช้ Mock ในการฝึกหรือคิด Accuracy ไม่แก้ Label ตามผล และไม่เลือกโมเดลราย Trial</li>
+<li>นี่เป็นต้นแบบการเรียนรู้จากป้ายกำกับคลิป ยังไม่มีหลักฐานว่าอ่านอารมณ์รายวินาทีหรือใช้วินิจฉัยได้</li>
+</ul>
+<h2>3. ลำดับงานเมื่อย้ายเครื่อง</h2>
+<h3>PC แล็บสำหรับบันทึก</h3>
+<ol>
+<li>ใช้ชุดแล็บ เปิด <a href="LAB_CARD.html">คู่มือปฏิบัติ</a> ตรวจ Python พอร์ต COM และสิทธิ์เขียน</li>
+<li>รุ่น Recorder ที่อยู่ในชุดนี้เป็นสำเนาปรับจาก Sensor_Lab-main.zip ต้นฉบับเคยล็อกที่ S01 ทั้งในหัวหน้าต่าง การตรวจรหัส CSV และ JSON สำเนานี้ถามรหัส S01–S99 ก่อนเริ่ม แยก dataset/raw, plots และ results ตามรหัส และเปลี่ยนขั้นตอนติดตั้งเป็น Python 3.12 x64 ไม่มีการย้ายบันทึกเดิมเข้า Recorder</li>
+<li>ตรวจชื่อรหัสบนหน้าต่างก่อนทุกครั้ง ห้ามพิมพ์ S01 สำหรับผู้เข้าร่วมคนที่สอง กด Pilot 15 วินาทีแล้วตรวจสถานะ ก่อนเริ่ม Trial จริงใช้ Baseline 30 วินาทีและ Stimulus 60 วินาที พัก 30–60 วินาทีหรือตามใบงาน</li>
+<li>โปรแกรมไม่เปิดวิดีโอเอง เมื่อขึ้น WAIT ต้องเริ่มวิดีโอและกดปุ่มยืนยันทันที บันทึกคะแนน Valence 1–9 ตามจริง พยายามอย่าให้ผู้เข้าร่วมเห็นผลโมเดลก่อนตอบ</li>
+<li>ตรวจไฟล์ก่อนกลับ เก็บทั้ง CSV, JSON, PNG และบันทึกการทดลอง ถ้าอัดซ้ำเก็บทุกครั้งและเหตุผลไว้ต่างหาก อย่าใช้จำนวน ✓ แทนการตรวจไฟล์จริง</li>
+<li>ถ้าเวลาไม่พอ ให้ความสำคัญกับการเก็บข้อมูลและสำรองก่อน การรันโมเดลและตรวจความแม่นยำทำภายหลังได้</li>
+</ol>
+<h3>PC ส่วนตัวสำหรับตรวจงานและ Replay</h3>
+<p>แนะนำ Windows x64 กับ CPython 3.12 แบบ 64 บิต ติดตั้ง Tcl/Tk, pip และ Launcher ตามตัวติดตั้งทางการ ใช้ <a href="https://www.python.org/downloads/release/python-31210/">Python 3.12.10 สำหรับ Windows</a> หากต้องใช้ตัวติดตั้งสาย 3.12 และได้รับอนุญาตจากแล็บ ตัวติดตั้ง Python ไม่อยู่ใน ZIP</p>
+<p>เปิดโฟลเดอร์ที่มี START_HERE.md ใน VS Code โดยเลือก File → Open Folder จากนั้น Terminal → New Terminal ตัวอย่างด้านล่างใช้ PowerShell ที่ระดับเดียวกับ HANDOFF.md</p>
+<pre><code class="language-powershell">Get-Location
+py -0p
+py -3.12 verify_files.py
+</code></pre>
+<p>ตรวจว่าจำนวนที่ตรงเท่ากับทั้งหมดก่อนแก้ไข ใช้ SHA256SUMS.txt เพื่อเช็กไฟล์ที่มาพร้อม ZIP เครื่องมือตรวจเฉพาะรายการนั้น ไม่ไล่อ่านไฟล์ผู้เข้าร่วมที่เพิ่มภายหลัง หากย้ายผิดหรือจำนวนไม่ตรงให้แตก ZIP ใหม่ในโฟลเดอร์ใหม่และรักษาไฟล์ที่อัดเพิ่มไว้ต่างหาก</p>
+<p>ดับเบิลคลิก Setup_Replay.bat ในชุดเต็มครั้งเดียว โปรแกรมสร้าง .venv ที่รากสำหรับ Replay และติดตั้ง NumPy กับ SciPy จากไฟล์ในชุดโดยไม่ใช้เครือข่าย จากนั้นเลือก Python Interpreter เป็น .venv ของรากโครงการ ส่วน Recorder ใช้ EEG_Lab_Only/Recorder/.venv อีกชุดหนึ่ง ห้ามย้าย .venv มาจากเครื่องเก่า</p>
+<h2>4. ทดสอบโปรแกรมใน 2 นาที</h2>
+<p>เปิด PowerShell ที่รากชุดเต็มหลังติดตั้ง คัดลอกทีละบรรทัด โดยไม่ต้อง activate</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe .\Phase14_15\pc.py T01 timed --duration 60 --quick
+.\.venv\Scripts\python.exe .\Phase14_15\pc.py T05 timed --quick
+.\.venv\Scripts\python.exe .\Phase15_6\pc.py T01 timed --seconds 60 --quick
+.\.venv\Scripts\python.exe .\Phase15_6\pc.py T04 live --quick
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>โปรแกรม</th>
+<th>คลิป</th>
+<th>ค่าที่ควรเห็นเมื่อจบ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 14–15</td>
+<td>T01</td>
+<td>Positive มีบวก 36 ลบ 3 ข้าม 20</td>
+</tr>
+<tr>
+<td>Phase 14–15</td>
+<td>T05</td>
+<td>Negative มีบวก 0 ลบ 6 ข้าม 53</td>
+</tr>
+<tr>
+<td>Phase 15.6</td>
+<td>T01</td>
+<td>Timed mean Positive และ valid windows 49</td>
+</tr>
+<tr>
+<td>Phase 15.6</td>
+<td>T04</td>
+<td>ระหว่างทางแสดงคำตอบรายช่วง สรุป Negative และ valid windows 33</td>
+</tr>
+</tbody>
+</table>
+<p>ถ้าต้องการดูตามเวลาจริง เอา <code>--quick</code> ออก Python จะเล่นตั้งแต่ Baseline จึงใช้เวลามากกว่า 60 วินาทีต่อคลิป การเร่งเวลาเหมาะตรวจการติดตั้งเท่านั้น</p>
+<ul>
+<li>รุ่นอ้างอิงใช้ <code>--duration</code> ในโหมด timed ระบบ HTML ให้เลือก 15, 30, 45 หรือ 60 วินาทีและอ่าน Baseline ไว้ล่วงหน้า สรุปจากเสียงข้างมาก</li>
+<li>รุ่นทดลองใช้ <code>--seconds</code> เป็นจำนวนเต็ม 5–60 วินาที ค่าเริ่มต้น 60 วินาที ใช้ T01–T05 การตัดให้สั้นลงอาจไม่มีช่วงที่ผ่านเลย ผล 4/5 ที่รายงานใช้ 60 วินาที</li>
+<li>ถ้าพบ Unavailable ให้ถือว่าช่วงนั้นไม่มีผล ถ้า Undecided ให้แสดงว่าสรุปไม่ได้ ถ้า Invalid timing ให้ตรวจการขาดช่วงและ marker อย่านับเป็น Negative</li>
+<li>การรัน Replay ใช้น้ำหนักที่เคยเห็นข้อมูลฝึกนี้แล้ว ต่อให้ทายถูกทั้ง 5 คลิปก็ตรวจได้เพียงว่าระบบทำงานเหมือนเดิม การประเมินความแม่นยำต้องดูผลกัน Trial ออกจากการฝึก</li>
+</ul>
+<h2>5. แผนที่ไฟล์และประวัติโครงการ</h2>
+<table>
+<thead>
+<tr>
+<th>โฟลเดอร์หรือช่วงงาน</th>
+<th>สิ่งที่ทำและไฟล์ที่ควรเปิด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01_archive</td>
+<td>คู่ CSV กับ JSON ดั้งเดิม 6 คลิปและ index.json ใช้ย้อนตรวจหลักฐาน เก็บเป็นต้นฉบับอ่านอย่างเดียวในทางปฏิบัติ</td>
+</tr>
+<tr>
+<td>Phase 7–11</td>
+<td>ทำความสะอาด เปรียบเทียบ 62 กับ 37 Windows สกัด Feature ฝึกโมเดลแบบแยก Trial และสร้าง Simulator ผลการทดลองระยะแรกเก็บแยกจาก ZIP นี้</td>
+</tr>
+<tr>
+<td>Phase12, Phase12_6</td>
+<td>ระบบประมวลผลแบบรับทีละช่วงและงานปรับความเสถียร ดูเวอร์ชันของ T06 ก่อนเปิดแต่ละชุด</td>
+</tr>
+<tr>
+<td>SimpleEEG, EmotionOnly, Unified, T06_V7</td>
+<td>งานทดลองและเดโมก่อนล็อกรุ่นหลัก เก็บเพื่อดูที่มา ไฟล์สร้างใหม่บางตัว เช่น Unified/signals.json ไม่ได้บรรจุ</td>
+</tr>
+<tr>
+<td>Phase13</td>
+<td>โมเดลอ้างอิง Ridge ที่ล็อกใน final.json</td>
+</tr>
+<tr>
+<td>Phase14_15</td>
+<td>PC.html, pc.py, runtime.py และผลทดสอบ replay ตามเวลาจริง ใช้น้ำหนัก Phase 13</td>
+</tr>
+<tr>
+<td>Phase15_5</td>
+<td>ทดลองเกณฑ์ Artifact 50 แบบกับรุ่นเดิม ไม่มีแบบที่ผ่านทั้งสามเป้าพร้อมกัน</td>
+</tr>
+<tr>
+<td>Phase15_6</td>
+<td>ฝึกใหม่และทดสอบแบบแยก Trial อ่าน <a href="Phase15_6/README_TH.txt">README_TH.txt</a>, <a href="Phase15_6/plan.txt">แผนเดิม</a> และ <a href="Phase15_6/supplement.txt">แผนเพิ่มเติม</a> ก่อนเปลี่ยนวิธี</td>
+</tr>
+<tr>
+<td>EEG_Lab_Only/Recorder</td>
+<td>ใช้เก็บข้อมูลเท่านั้น กราฟและรายงานคุณภาพสร้างแยกตามรหัสผู้เข้าร่วม</td>
+</tr>
+</tbody>
+</table>
+<h3>S01 และที่มาของ T06</h3>
+<table>
+<thead>
+<tr>
+<th>Trial</th>
+<th>ป้ายจากคลิป</th>
+<th style="text-align: right;">จำนวนแถวข้อมูล</th>
+<th>ผลตรวจของ Recorder เดิม</th>
+<th>สถานะใน Phase 15.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>Positive</td>
+<td style="text-align: right;">46,461</td>
+<td>PASS</td>
+<td>ใช้ช่วงที่ผ่าน</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>Positive</td>
+<td style="text-align: right;">46,531</td>
+<td>FAIL สัญญาณอิ่มตัวและอาจมีกะพริบตา</td>
+<td>ใช้ช่วงที่ผ่าน</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>Positive</td>
+<td style="text-align: right;">46,491</td>
+<td>FAIL อิ่มตัว กะพริบตาและกล้ามเนื้อ</td>
+<td>ใช้ช่วงที่ผ่าน</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>Negative</td>
+<td style="text-align: right;">46,462</td>
+<td>WARNING อาจมีกะพริบตา</td>
+<td>ใช้ช่วงที่ผ่าน</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>Negative</td>
+<td style="text-align: right;">47,719</td>
+<td>WARNING อาจมีกะพริบตา</td>
+<td>ใช้ช่วงที่ผ่าน</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>Negative</td>
+<td style="text-align: right;">46,529</td>
+<td>FAIL คุณภาพการสัมผัส ความครอบคลุมและ Artifact</td>
+<td>กันออก ไม่มีช่วงที่ใช้ได้ตามการตรวจเดิม</td>
+</tr>
+</tbody>
+</table>
+<p>ผลระดับไฟล์กับการคัดหน้าต่างตอบคนละคำถาม T02 และ T03 บันทึกครบแต่มีจุดผิดปกติ จึงยังใช้บางช่วงในงานสำรวจได้ ต้องรายงานข้อจำกัดนี้เสมอ ห้ามเปลี่ยน FAIL ใน JSON เป็น PASS เพื่อให้ดูเหมือนข้อมูลสมบูรณ์</p>
+<ul>
+<li>ไฟล์วัดจริงทั้งหมดใน S01_archive ตรวจแฮช CSV กับข้อมูลกำกับเดิมแล้ว ไฟล์ที่ใช้ประมวลผลในแต่ละ Phase ให้ยึดตาม manifest ของ Phase นั้น อย่าสลับไฟล์กัน</li>
+<li>ใน Phase12/replay/data ชื่อ T06.csv.gz เคยใช้แทน Mock V4 ส่วน T06_RAW.csv.gz คือข้อมูลที่บันทึกจริง</li>
+<li>ใน Phase14_15 คลิป T06 เป็น Mock V7 สำหรับสาธิต มีที่มาจากข้อมูลภายนอกตาม <a href="T06_V7/README.md">บันทึก V7</a> หากหน้าจอขึ้น Positive ให้เก็บผลตามจริง</li>
+<li>ตัวเลขหลัก Phase 13–15.6 มาจาก S01 T01–T05 เท่านั้น ห้ามนับข้อมูลสังเคราะห์เป็นอีกหนึ่ง Trial อิสระ ห้ามนำ T06 ของคนอื่นมาแทน S01</li>
+</ul>
+<h2>6. ผลก่อนและหลังที่ต้องส่งต่อ</h2>
+<p><a href="Phase15_6/results/before_after.csv">ตารางต้นทาง</a> ใช้หน้าต่าง 2 วินาที เลื่อน 1 วินาที จึงได้ 59 ตำแหน่งต่อคลิป 60 วินาที รวม 295 ตำแหน่ง การกันข้อมูลใช้การแยกทั้งคลิปออกทีละคลิป (Leave-One-Trial-Out) คิด Accuracy จากหน้าต่างที่ตอบได้ เวลาแรกเป็นค่าสูงสุดจากจุดเริ่ม Stimulus ของแต่ละ Trial</p>
+<table>
+<thead>
+<tr>
+<th>วิธี</th>
+<th style="text-align: right;">ผ่าน / 295</th>
+<th style="text-align: right;">Coverage</th>
+<th style="text-align: right;">ถูก / ผ่าน</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">รอนานสุด</th>
+<th style="text-align: right;">คลิปถูก</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 13 Ridge เดิม</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">24.07%</td>
+<td style="text-align: right;">64/71</td>
+<td style="text-align: right;">90.14%</td>
+<td style="text-align: right;">39 วิ</td>
+<td style="text-align: right;">5/5</td>
+</tr>
+<tr>
+<td>Phase 15.5 เปลี่ยนเกณฑ์ Center</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">58.64%</td>
+<td style="text-align: right;">125/173</td>
+<td style="text-align: right;">72.25%</td>
+<td style="text-align: right;">9 วิ</td>
+<td style="text-align: right;">3/5</td>
+</tr>
+<tr>
+<td>15.6 ฝึก Ridge Hjorth ใหม่</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">58.64%</td>
+<td style="text-align: right;">122/173</td>
+<td style="text-align: right;">70.52%</td>
+<td style="text-align: right;">9 วิ</td>
+<td style="text-align: right;">3/5</td>
+</tr>
+<tr>
+<td>15.6 สูตรหลักที่กำหนดก่อนทดลอง</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">58.64%</td>
+<td style="text-align: right;">96/173</td>
+<td style="text-align: right;">55.49%</td>
+<td style="text-align: right;">9 วิ</td>
+<td style="text-align: right;">3/5</td>
+</tr>
+<tr>
+<td>15.6 เลือกภายในชุดฝึกแบบ Nested</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">60.00%</td>
+<td style="text-align: right;">105/177</td>
+<td style="text-align: right;">59.32%</td>
+<td style="text-align: right;">7 วิ</td>
+<td style="text-align: right;">3/5</td>
+</tr>
+<tr>
+<td>15.6 RBF ที่ดีที่สุดจากชุดหลัก 40 แบบ</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">58.64%</td>
+<td style="text-align: right;">134/173</td>
+<td style="text-align: right;">77.46%</td>
+<td style="text-align: right;">9 วิ</td>
+<td style="text-align: right;">4/5</td>
+</tr>
+<tr>
+<td>15.6 Ensemble เฉลี่ย 3 ช่วงล่าสุด</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">58.64%</td>
+<td style="text-align: right;">136/173</td>
+<td style="text-align: right;">78.61%</td>
+<td style="text-align: right;">9 วิ</td>
+<td style="text-align: right;">4/5</td>
+</tr>
+<tr>
+<td><strong>15.6 Ensemble ย้อนหลัง 10 วินาที</strong></td>
+<td style="text-align: right;"><strong>173</strong></td>
+<td style="text-align: right;"><strong>58.64%</strong></td>
+<td style="text-align: right;"><strong>140/173</strong></td>
+<td style="text-align: right;"><strong>80.92%</strong></td>
+<td style="text-align: right;"><strong>9 วิ</strong></td>
+<td style="text-align: right;"><strong>4/5</strong></td>
+</tr>
+</tbody>
+</table>
+<p>เมื่อเทียบกับ Phase 15.5 ที่ใช้เกณฑ์ Center เหมือนกัน รุ่นทดลองตอบถูกเพิ่ม 15 ช่วงจาก 173 ช่วง หรือ 8.67 จุดเปอร์เซ็นต์ และคลิปถูกเพิ่ม 1 คลิป เมื่อเทียบกับ Phase 13 รุ่นทดลองมีผลให้ดูมากขึ้น 102 ช่วง แต่ความแม่นยำในกลุ่มที่ตอบได้ลดลง ทั้งสองรุ่นตอบคนละชุดหน้าต่าง</p>
+<h3>ผลรุ่นทดลองรายคลิปเมื่อกัน Trial ออกจากการฝึก</h3>
+<table>
+<thead>
+<tr>
+<th>Trial</th>
+<th style="text-align: right;">ผ่าน / 59</th>
+<th style="text-align: right;">Coverage</th>
+<th style="text-align: right;">ถูก / ผ่าน</th>
+<th style="text-align: right;">Real-time</th>
+<th style="text-align: right;">ผลแรก</th>
+<th>Timed 60 วินาที</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">83.05%</td>
+<td style="text-align: right;">49/49</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">5 วิ</td>
+<td>Positive ถูก</td>
+</tr>
+<tr>
+<td>T02</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><strong>47.46%</strong></td>
+<td style="text-align: right;">27/28</td>
+<td style="text-align: right;">96.43%</td>
+<td style="text-align: right;">5 วิ</td>
+<td>Positive ถูก</td>
+</tr>
+<tr>
+<td>T03</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">55.93%</td>
+<td style="text-align: right;">8/33</td>
+<td style="text-align: right;"><strong>24.24%</strong></td>
+<td style="text-align: right;">9 วิ</td>
+<td>Negative ผิด</td>
+</tr>
+<tr>
+<td>T04</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">55.93%</td>
+<td style="text-align: right;">32/33</td>
+<td style="text-align: right;">96.97%</td>
+<td style="text-align: right;">6 วิ</td>
+<td>Negative ถูก</td>
+</tr>
+<tr>
+<td>T05</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">50.85%</td>
+<td style="text-align: right;">24/30</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">5 วิ</td>
+<td>Negative ถูก</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ผ่านสามเป้ารวมเฉพาะผลสำรวจ S01</strong> เมื่อให้แต่ละคลิปน้ำหนักเท่ากัน Accuracy เฉลี่ยเหลือ 79.53% และ T02 ผ่านไม่ถึงครึ่ง หากนับตำแหน่งทั้งหมด ระบบให้ผลถูก 140 ตำแหน่ง ผิด 33 และไม่มีผล 122 จาก 295 ตำแหน่ง</p>
+<ul>
+<li>ค่าทำนายสะสมถูก 145/173 หรือ 83.82% เป็นการดูคะแนนระหว่างทาง ผลสุดท้ายของ Timed Clip มีเพียง 5 คำตอบ ถูก 4 ครั้ง</li>
+<li><a href="Phase15_6/results/history.csv">การทดสอบความไว</a> เมื่อเลื่อนจุดเริ่ม 0.5 วินาที Accuracy เหลือ 79.04% เมื่อใช้หน้าต่างไม่ซ้อนกันตามตำแหน่งคู่และคี่ได้ 78.57% และ 73.03% ตามลำดับ</li>
+<li>สูตร 80.92% ถูกเลือกหลังลองหลายแบบบน S01 จึงมีความเสี่ยงเลือกให้พอดีกับคนเดิม แม้กันทั้ง Trial แล้ว การสลับป้ายทั้งคลิปใน <a href="Phase15_6/results/posthoc_control.csv">posthoc_control.csv</a> บางแบบได้คะแนนสูงกว่าป้ายจริง</li>
+<li><a href="Phase15_6/results/nested_trials.csv">การเลือกภายในชุดฝึก</a> มี 2 รอบที่เหลือคลิปลบเพียงคลิปเดียว ต้องกลับไปใช้สูตรกำหนดล่วงหน้า คะแนน 59.32% วัดขั้นตอนเลือกวิธีนั้นโดยเฉพาะ</li>
+<li>หน้าต่างซ้อนกันและอยู่ในคนเดียวกัน ห้ามถือว่าเป็นอาสาสมัครอิสระ 173 คน ลำดับบวกก่อนลบอาจสัมพันธ์กับเวลา ความล้า หรือการสัมผัสของขั้ว ป้ายประเภทคลิปไม่ได้บอกอารมณ์จริงในแต่ละวินาที</li>
+</ul>
+<h2>7. สถาปัตยกรรมรุ่นทดลองและจุดที่ห้ามเปลี่ยนโดยไม่บันทึก</h2>
+<ol>
+<li>อ่านสตรีม TGAM ที่ 512 Hz ตั้ง Session ใหม่ทุก Trial ตรวจ checksum ลำดับและช่วงขาด ดู <a href="Phase15_6/pipeline.py">pipeline.py</a> ใช้ตัวกรองแบบอาศัยอดีตและปัจจุบันเท่านั้น ระวังเฟรมคุณภาพเก่ากว่า 3 วินาที ค่า poor_signal ที่ไม่เท่ากับศูนย์ สัญญาณอิ่มตัวตั้งแต่ค่าสัมบูรณ์ 2047 และช่องว่างการรับเกิน 0.25 วินาที</li>
+<li>ใช้ค่ามัธยฐานของ Feature จากหน้าต่าง Baseline ที่ผ่านใน Trial นั้นเป็นค่าอ้างอิง หากไม่มีให้ระงับการทำนาย ห้ามใช้ค่าจากทั้งคลิปมาปรับย้อนหลัง</li>
+<li><a href="Phase15_6/signals.py">signals.py</a> ใช้ Center ข้าม 250 ms หลัง Artifact เฉพาะชนิดที่อนุญาต เก็บแต่ละช่วงต่อเนื่องยาวอย่างน้อย 64 ตัวอย่าง รวมกันอย่างน้อย 640 จาก 1,024 ตัวอย่าง ไม่คำนวณผลต่างข้ามรอยขาด หักค่าเฉลี่ยแยกแต่ละช่วง ข้อจำกัดคือช่วงที่สั้นทำให้ความละเอียดทางความถี่ลดลง</li>
+<li>ใช้ Ridge กับคุณลักษณะ Hjorth และ RBF SVM กับสัดส่วนกำลังคลื่นและ spectral entropy ปรับมาตรฐานด้วยค่าจากชุดฝึกเท่านั้น เฉลี่ย tanh ของคะแนนเท่า ๆ กัน ได้คะแนนเดียวต่อ Window ให้คลาสมีน้ำหนักเท่ากันและแบ่งเท่ากันระหว่าง Trial ในคลาสนั้น ครึ่งหนึ่งของน้ำหนัก Trial กระจายให้ทุกช่วงที่ผ่าน อีกครึ่งให้ช่วงที่ครบ 2 วินาที ถ้าไม่มีช่วงเต็มให้กระจายทั้งหมด</li>
+<li><a href="Phase15_6/inference.py">inference.py</a> โหลด experimental.json ส่วน <a href="Phase15_6/pc.py">pc.py</a> ใช้ Monitor เฉลี่ยคะแนนที่จบใน 10 วินาทีล่าสุดสำหรับ Real-time และเฉลี่ยทุกช่วงที่ผ่านเมื่อครบเวลาสำหรับ Timed Clip ค่าบวกให้ Positive ค่าลบให้ Negative ศูนย์ให้ Undecided คะแนนไม่ใช่เปอร์เซ็นต์ความมั่นใจ</li>
+<li>การต่อระบบใหม่ต้องรักษา Monitor ไว้ การอ่าน recent จาก Session โดยตรงจะได้ค่าเฉลี่ยสูงสุด 3 ช่วงซึ่งต่างจากรุ่นย้อนหลัง 10 วินาที การเฉลี่ยอาจทำให้ผลเปลี่ยนช้าเมื่ออารมณ์เปลี่ยน</li>
+</ol>
+<p><strong>น้ำหนักที่ต้องตรวจ</strong> ไฟล์ Phase15_6/candidate.json เป็น Centroid สำหรับเทียบวิศวกรรม ได้ 69.94% เมื่อคงสูตรไว้ข้าม Fold โปรแกรมทดลองเรียก experimental.json</p>
+<pre><code class="language-powershell">Get-FileHash .\Phase13\final.json -Algorithm SHA256
+Get-FileHash .\Phase15_6\experimental.json -Algorithm SHA256
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>ไฟล์</th>
+<th>SHA-256 ก่อนย้าย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase13/final.json</td>
+<td><code>d4ccf15cf1ec91c577f91a26916ac4d7be6660a331a8d18d222cfc5cad5d3a54</code></td>
+</tr>
+<tr>
+<td>Phase15_6/experimental.json</td>
+<td><code>0eadb7da8d2b58515734bab6616bc86f33fa1f1ab93097fabd0485d50efb3175</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>เวลา</strong> จาก <a href="Phase15_6/results/tcp.csv">tcp.csv</a> เฉพาะ experimental ทั้ง 295 ตำแหน่งรวมช่วงไม่มีคำตอบ ค่า delay_ms ที่เปอร์เซ็นไทล์ 95 ประมาณ 2.42 ms สูงสุด 51.10 ms บน Linux จำลอง TCP ในเครื่องเดียวกัน ส่วนเวลา 5–9 วินาทีเป็นเวลารอสะสมข้อมูลจนให้คำตอบแรกหลังเริ่มสิ่งเร้า ต้องวัดเวลาบน Windows และอุปกรณ์จริงอีกครั้ง</p>
+<h2>8. ข้อมูลที่ส่งต่อจาก Recorder ไปยังระบบวิเคราะห์</h2>
+<p>หนึ่ง Trial มี CSV และ JSON ชื่อฐานเดียวกัน อ่าน CSV ตามชื่อคอลัมน์ เก็บไฟล์ต้นฉบับและตรวจ JSON คู่กันเสมอ</p>
+<table>
+<thead>
+<tr>
+<th>คอลัมน์</th>
+<th>วิธีใช้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>subject_id, trial_id</td>
+<td>ตรวจว่าตรงกับชื่อไฟล์และ JSON ใช้จัดกลุ่มเท่านั้น</td>
+</tr>
+<tr>
+<td>raw_eeg, poor_signal, quality_age_sec, valid_signal</td>
+<td>แยกค่าดิบและคุณภาพ ตรวจความสด ค่าที่ไม่ทราบห้ามแทนด้วยศูนย์</td>
+</tr>
+<tr>
+<td>phase, phase_elapsed_sec</td>
+<td>แยก baseline, wait, stimulus ใช้จุดเริ่มจริงในบันทึก</td>
+</tr>
+<tr>
+<td>sample_index, segment_id, monotonic_elapsed_sec, timestamp</td>
+<td>ตรวจลำดับ ขาดช่วง และเวลา ใช้ดัชนีเริ่มที่ศูนย์ ไม่ใช้เป็น Feature</td>
+</tr>
+<tr>
+<td>label</td>
+<td>ใช้ตรวจผลภายหลัง ยึด -1 สำหรับ baseline และ wait ส่วน stimulus ใช้ 1 หรือ 0 คะแนน Valence แยกเก็บใน JSON</td>
+</tr>
+</tbody>
+</table>
+<p>จุดสิ้นสุด Baseline ใช้ดัชนีแรกของ wait หรือ stimulus ถ้าไม่มีช่วง wait จุดเริ่ม Stimulus ใช้ดัชนีแรกของ stimulus อย่าใส่ 15360 แทนโดยเดา ตรวจระยะเวลา จำนวนตัวอย่าง การขาดช่วง ค่าแบนค้าง และความสดของคุณภาพจริง การสร้างเฟรม poor_signal ใหม่ให้ทุกตัวอย่างโดยไม่รักษาอายุจะทำให้ระบบเข้าใจว่าสถานะเก่าสดอยู่เสมอ</p>
+<p><strong>สิ่งที่ยังขาด</strong> Phase14_15/runtime.py เป็น TCP client ไปยัง 127.0.0.1 พอร์ตเริ่มต้น 55112 ต้องมีเซิร์ฟเวอร์ส่ง TGAM และรู้จุดแบ่งช่วงล่วงหน้า ส่วน Phase15_6/pc.py ผูกกับรายการใน sensor.py สำหรับเล่น S01 ยังไม่มีตัวเชื่อมจาก Recorder หรือพอร์ต COM เข้ารุ่นทดลองอัตโนมัติ ห้ามเปลี่ยนชื่อไฟล์ใหม่ไปทับ T01–T05 และห้ามเปิดโปรแกรมสองตัวแย่ง COM เดียวกัน</p>
+<h2>9. แผนงานที่เหลือ</h2>
+<h3>ก่อนเปิดข้อมูลใหม่</h3>
+<ul>
+<li>ตรวจความครบถ้วนของชุดโอนและรันตัวอย่างในส่วน 4 เขียนตัวอ่าน CSV แยกจากโค้ดที่ล็อก ใช้เฉพาะ S01 ตรวจเทียบทีละช่วงกับข้อมูลอ้างอิง รวมกรณีไม่มี Baseline, คุณภาพหมดอายุ, ลำดับผิดและสตรีมขาด</li>
+<li>จดแผนประเมินและแฮชก่อนเห็นข้อมูลใหม่ ระบุรุ่นหลักหนึ่งรุ่น รุ่นเทียบ เกณฑ์ผ่าน ระยะเวลา การจัดการคำตอบเสมอ Unavailable และกรณีอัดซ้ำ เช่น ใช้ครั้งแรกที่บันทึกครบและผ่านเงื่อนไขทางเทคนิคที่กำหนดล่วงหน้า เก็บเหตุผลคัดออกทั้งหมด</li>
+<li>ข้อเสนอให้คง Ridge เดิมเป็นรุ่นอ้างอิงและรายงาน Ensemble แยกเป็นรุ่นสำรวจ หากเลือก Ensemble เป็นรุ่นหลักในการทดสอบครั้งต่อไป ให้บันทึกการตัดสินใจก่อนเปิดข้อมูลใหม่</li>
+</ul>
+<h3>Phase 16 ประเมินข้ามคน เมื่อได้รับคำยืนยันเท่านั้น</h3>
+<ol>
+<li>แจ้งเจ้าของโครงการก่อนเข้าถึง S02 ขั้นนี้จึงต้องใช้ข้อมูลคนใหม่เพื่อทดสอบการใช้งานข้ามคน การติดตั้งและทดสอบ S01 ทำได้ก่อน</li>
+<li>หลังได้รับอนุญาต อ่านเฉพาะโฟลเดอร์ที่ระบุ ตรวจคู่ไฟล์และสถานะ เก็บ partial แยก ใช้ข้อมูลจริงครบทุก Trial ที่เข้าเกณฑ์รวม T06 ของคนใหม่ถ้ามี</li>
+<li>ประเมินด้วยน้ำหนักและเกณฑ์ที่ล็อก เขียนผลไปโฟลเดอร์ใหม่ แยกผลต่อช่วง ต่อคลิป ต่อคน ระบุจำนวนที่ไม่มีผลและเหตุคัดออก คำนวณ Coverage, Accuracy, ค่าเฉลี่ยรายคลิป, ตารางทายถูกผิด และเวลาแรกทุกคลิป ถ้าไม่มีคำตอบให้รายงานว่าไม่มีผล ห้ามตัดออกเงียบ ๆ</li>
+<li>แยกการประเมินเทียบป้ายคลิปออกจาก Valence ของผู้เข้าร่วม ถ้าปรับสูตรหลังดู S02 ต้องระบุว่าใช้ S02 พัฒนาระบบแล้วและต้องใช้ข้อมูลอิสระชุดใหม่เพื่อตรวจยืนยัน</li>
+</ol>
+<h3>ขั้นถัดไปที่เสนอ</h3>
+<ul>
+<li>Phase 17 เชื่อมเซนเซอร์และ Raspberry Pi 4 จริง ทดสอบความตรงกันกับ PC, เวลาแฝง, พอร์ตหลุดและการเริ่ม Session ใหม่ ห้ามนำ Windows wheels ไปติดตั้งบน Pi</li>
+<li>Phase 18 สรุปผลและข้อจำกัด จัดทำคำสั่งเปิดใช้งานเดียวสำหรับสองโหมดพร้อมแสดง Positive, Negative หรือสถานะไม่มีผล เก็บการบันทึกแยกจากการแสดงผล</li>
+</ul>
+<h2>10. ติดตั้งและแก้ปัญหาเพิ่มเติม</h2>
+<table>
+<thead>
+<tr>
+<th>อาการ</th>
+<th>วิธีดำเนินการ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ดับเบิลคลิก BAT แล้วติดนโยบายเครื่อง</td>
+<td>ปรึกษาผู้ดูแลแล็บ ใช้เครื่องที่อนุญาตให้รัน Python และเข้าถึง COM</td>
+</tr>
+<tr>
+<td>เปิด Markdown ไม่ได้</td>
+<td>เปิด HANDOFF.html, LAB_CARD.html หรือ CODEX_PROMPT.html ในเบราว์เซอร์แบบออฟไลน์</td>
+</tr>
+<tr>
+<td>ไม่พบ numpy, scipy หรือ serial</td>
+<td>ดูว่าใช้ .venv ถูกชุดหรือยัง ที่รากใช้ Setup_Replay.bat ใน EEG_Lab_Only/Recorder ใช้ setup.bat</td>
+</tr>
+<tr>
+<td>checksum mismatch</td>
+<td>เก็บไฟล์ที่เพิ่มใหม่แยกไว้ แตก ZIP ต้นทางในโฟลเดอร์ใหม่ ตรวจ verify_files.py อีกครั้ง ห้ามแก้เลขแฮชให้ผ่าน</td>
+</tr>
+<tr>
+<td>T03 ในหน้าจอต่างจากตาราง</td>
+<td>เทียบ <a href="Phase15_6/results/replay_only.csv">ผล Replay</a> กับ <a href="Phase15_6/results/heldout.csv">ผลกัน Trial</a> ให้ตรงวิธี</td>
+</tr>
+<tr>
+<td>สงสัยว่าข้อมูลใหม่อยู่ที่ไหน</td>
+<td>ปิด Recorder หลังบันทึก ดูเส้นทาง Output ของสำเนาที่เปิดจริง แล้วใช้รายการตรวจใน LAB_CARD</td>
+</tr>
+</tbody>
+</table>
+<h3>สำหรับทำซ้ำงานวิจัยเมื่อจำเป็น</h3>
+<p>ไฟล์ออฟไลน์ที่แนบมารองรับ Recorder และ Replay บน CPython 3.12 Windows x64 งานฝึกใหม่ต้องใช้แพ็กเกจเพิ่มและอาจต้องใช้อินเทอร์เน็ต ทำในสำเนาชุดเต็มใหม่เท่านั้น คำสั่งด้านล่างเป็นการเตรียมสภาพแวดล้อมสำหรับนักพัฒนา ไม่ต้องทำที่แล็บ</p>
+<pre><code class="language-powershell">py -3.12 -m venv .venv-research
+.\.venv-research\Scripts\python.exe -m pip install -r .\Phase15_6\requirements.txt
+</code></pre>
+<p>เมื่อต้องทำซ้ำโดยตั้งใจ ให้ทำตาม README_TH.txt ใน Phase15_6 ตามลำดับ prepare → train → extra → export → horizon → audit → bench → verify → report หลายสคริปต์เขียนทับน้ำหนักและผลเดิม บางชุดทดสอบใช้ Linux กับ Chromium และ Playwright การย้ายเครื่องครั้งนี้ไม่ได้รันฝึกซ้ำ</p>
+<p><strong>จุดหยุดที่ส่งต่อ</strong> จบ Phase 15.6 เก็บหลักฐานและโค้ดเดิมไว้แล้ว ยังไม่ได้ประเมิน S02 ไม่มีผลการเชื่อมอุปกรณ์จริงจากเครื่องใหม่ เลือกข้อความจาก <a href="CODEX_PROMPT.html">CODEX_PROMPT.md</a> เพื่อรับงานต่อ</p></body></html>

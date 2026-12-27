@@ -1,0 +1,7 @@
+﻿subject_id,actual_order,clip_id,clip_label,attempt,csv_filename,json_filename,baseline_s,stimulus_s,marker_delay_note,status,reasons,reported_valence,technical_notes,backup_verified
+,,T01,1,1,,,30,60,,,,,,
+,,T02,1,1,,,30,60,,,,,,
+,,T03,1,1,,,30,60,,,,,,
+,,T04,0,1,,,30,60,,,,,,
+,,T05,0,1,,,30,60,,,,,,
+,,T06,0,1,,,30,60,,,,,,
